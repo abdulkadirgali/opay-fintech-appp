@@ -56,10 +56,10 @@ function formatNaira(amount: number): string {
 }
 
 export function TransactionReceipt({ isOpen, onClose, transaction }: TransactionReceiptProps) {
+  if (!transaction || !isOpen) return null;
+
   const Icon = getCategoryIcon(transaction.category);
   const isCredit = transaction.type === "CREDIT";
-
-  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center">
@@ -81,7 +81,7 @@ export function TransactionReceipt({ isOpen, onClose, transaction }: Transaction
           {/* Amount */}
           <div className="text-center mb-8">
             <span className={`text-3xl font-extrabold ${isCredit ? "text-opay-green-dark" : "text-red-600"}`}>
-              {isCredit ? "+" : "-"}{formatNaira(transaction.amount)}
+              {isCredit ? "+" : "-"}{formatNaira(transaction?.amount || 0)}
             </span>
           </div>
 
@@ -89,14 +89,14 @@ export function TransactionReceipt({ isOpen, onClose, transaction }: Transaction
           <div className="space-y-3 mb-8">
             <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F8F9FA]">
               <span className="text-sm text-slate-500">Transaction Type</span>
-              <span className="text-sm font-medium text-slate">{getCategoryLabel(transaction.category)}</span>
+              <span className="text-sm font-medium text-slate">{getCategoryLabel(transaction?.category || "")}</span>
             </div>
             <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F8F9FA]">
               <span className="text-sm text-slate-500">Reference Number</span>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-slate">{transaction.reference}</span>
+                <span className="text-xs font-mono text-slate">{transaction?.reference}</span>
                 <button
-                  onClick={() => navigator.clipboard.writeText(transaction.reference)}
+                  onClick={() => navigator.clipboard.writeText(transaction?.reference || "")}
                   className="p-1 text-slate-400 hover:text-opay-green"
                 >
                   <Copy size={16} />
@@ -106,7 +106,7 @@ export function TransactionReceipt({ isOpen, onClose, transaction }: Transaction
             <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F8F9FA]">
               <span className="text-sm text-slate-500">Date & Time</span>
               <span className="text-sm font-medium text-slate">
-                {new Date(transaction.createdAt).toLocaleString("en-NG", {
+                {new Date(transaction?.createdAt || Date.now()).toLocaleString("en-NG", {
                   weekday: "short",
                   year: "numeric",
                   month: "short",
@@ -116,13 +116,13 @@ export function TransactionReceipt({ isOpen, onClose, transaction }: Transaction
                 })}
               </span>
             </div>
-            {transaction.counterpartyName && (
+            {transaction?.counterpartyName && (
               <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F8F9FA]">
                 <span className="text-sm text-slate-500">Recipient</span>
                 <span className="text-sm font-medium text-slate">{transaction.counterpartyName}</span>
               </div>
             )}
-            {transaction.counterpartyAccount && (
+            {transaction?.counterpartyAccount && (
               <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F8F9FA]">
                 <span className="text-sm text-slate-500">Account Number</span>
                 <span className="text-sm font-medium text-slate">{transaction.counterpartyAccount}</span>
