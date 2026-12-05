@@ -41,7 +41,7 @@ export async function GET(req: Request) {
   const type = searchParams.get("type");
   const search = searchParams.get("search");
 
-  const where: any = {};
+  const where: Record<string, unknown> = {};
   if (status) where.status = status;
   if (category) where.category = category;
   if (type) where.type = type;

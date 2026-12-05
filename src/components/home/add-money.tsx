@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Copy, Phone, CreditCard, Banknote, ArrowRight } from "lucide-react";
+import { Copy, CreditCard, Banknote } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface AddMoneyProps {
@@ -12,7 +12,7 @@ interface AddMoneyProps {
 
 const QUICK_AMOUNTS = [1000, 5000, 10000, 50000];
 
-export function AddMoney({ accountNumber, balance, onSuccess }: AddMoneyProps) {
+export function AddMoney({ accountNumber, onSuccess }: AddMoneyProps) {
   const [customAmount, setCustomAmount] = useState("");
   const [selectedAmount, setSelectedAmount] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);

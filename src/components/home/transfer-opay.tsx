@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Send, AlertCircle, CheckCircle, ArrowRight } from "lucide-react";
+import { Send, AlertCircle, CheckCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface TransferOPayProps {

@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Users, Wallet, Banknote, Shield, Search, Bell, ArrowRight, TrendingUp, CreditCard, MoreHorizontal } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Users, Wallet, Shield, Bell, ArrowRight, TrendingUp, CreditCard, MoreHorizontal } from "lucide-react";
 
 interface AdminUser {
   id: string;
@@ -46,7 +45,7 @@ export default function AdminPage() {
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [transactions, setTransactions] = useState<AdminTransaction[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [, setError] = useState("");
 
   const [userSearch, setUserSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -55,10 +54,6 @@ export default function AdminPage() {
   const [txSearch, setTxSearch] = useState("");
   const [txCategoryFilter, setTxCategoryFilter] = useState("all");
   const [txTypeFilter, setTxTypeFilter] = useState("all");
-
-  useEffect(() => {
-    loadData();
-  }, []);
 
   const loadData = async () => {
     setLoading(true);
@@ -90,6 +85,11 @@ export default function AdminPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadData();
+  }, [loadData]);
 
   const filteredUsers = users.filter((u) => {
     const matchesSearch = u.fullName?.toLowerCase().includes(userSearch.toLowerCase()) ||

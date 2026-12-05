@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Phone, Wifi, AlertCircle, ArrowRight } from "lucide-react";
+import { Phone, Wifi } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface AirtimeDataProps {
@@ -53,7 +53,7 @@ export function AirtimeData({ onSuccess }: AirtimeDataProps) {
     setLoading(true);
     try {
       const endpoint = mode === "airtime" ? "/api/money/airtime" : "/api/money/data";
-      const body: any = {
+      const body: Record<string, unknown> = {
         network: network.name,
         phoneNumber,
         amount: amountToUse,

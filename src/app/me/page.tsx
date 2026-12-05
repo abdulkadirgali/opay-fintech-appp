@@ -2,12 +2,11 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { User, Phone, Lock, LogOut, Shield, ArrowRight, Copy } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Phone, Lock, LogOut, Shield, ArrowRight, Copy } from "lucide-react";
 
 export default function MePage() {
   const router = useRouter();
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<{ id: string; fullName?: string; phoneNumber?: string; accountNumber?: string; role?: string; kycTier?: string; pinSet?: boolean } | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -58,7 +57,7 @@ export default function MePage() {
     );
   }
 
-  const firstName = user.fullName?.split(" ")[0] || "User";
+  const firstName = user?.fullName?.split(" ")[0] || "User";
 
   return (
     <div className="app-container p-4 bg-[#F8F9FA] min-h-screen">
@@ -92,7 +91,7 @@ export default function MePage() {
             <div className="flex items-center gap-2 mt-2">
               <span className="text-sm font-mono font-bold text-slate">{user.accountNumber}</span>
               <button
-                onClick={() => handleCopy(user.accountNumber)}
+                onClick={() => handleCopy(user.accountNumber || "")}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-opay-green hover:bg-opay-green/10 transition-colors"
                 title="Copy"
               >

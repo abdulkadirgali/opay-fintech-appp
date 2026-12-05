@@ -2,8 +2,6 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { verifyToken } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
 import { Header } from "@/components/home/header";
 import { WalletCard } from "@/components/home/wallet-card";
 import { QuickTransfer } from "@/components/home/quick-transfer";
@@ -29,7 +27,7 @@ export default function HomePage() {
   const [openPin, setOpenPin] = useState(false);
   const [openReceipt, setOpenReceipt] = useState(false);
   const [pinVerifying, setPinVerifying] = useState(false);
-  const [receiptTx, setReceiptTx] = useState<any>(null);
+  const [receiptTx, setReceiptTx] = useState<{ id?: string; reference: string; type: string; category: string; amount: number; status: string; description?: string | null; counterpartyName?: string | null; counterpartyAccount?: string | null; counterpartyPhone?: string | null; createdAt: Date } | undefined>(undefined);
 
   useEffect(() => {
     const init = async () => {

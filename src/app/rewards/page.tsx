@@ -9,7 +9,7 @@ export default function RewardsPage() {
   const router = useRouter();
   const [checkedIn, setCheckedIn] = useState(false);
   const [streak, setStreak] = useState(0);
-  const [rewards, setRewards] = useState<any[]>([]);
+  const [rewards, setRewards] = useState<{ id: string; title: string; description: string; points: number; claimed: boolean }[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

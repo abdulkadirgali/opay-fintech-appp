@@ -1,7 +1,6 @@
 "use client";
 
 import { Send, CreditCard, Wifi, Phone, Banknote } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 interface Transaction {
   id: string;
@@ -66,11 +65,6 @@ function getStatusColor(status: string): string {
   }
 }
 
-function CategoryIcon({ category }: { category: string }) {
-  const Icon = getCategoryIcon(category);
-  return <Icon size={16} strokeWidth={2} />;
-}
-
 export function RecentTransactions({ transactions }: RecentTransactionsProps) {
   if (!transactions || transactions.length === 0) {
     return (
@@ -100,32 +94,35 @@ export function RecentTransactions({ transactions }: RecentTransactionsProps) {
           <a href="/transactions" className="text-xs font-semibold text-[#00D180] hover:underline">View all</a>
         </div>
         <div className="space-y-3">
-          {transactions.map((tx) => (
-            <div
-              key={tx.id}
-              className="flex items-center justify-between px-3 py-3 rounded-[16px] bg-[#10382B]/50 hover:bg-[#10382B] transition-colors cursor-pointer"
-            >
-              <div className="flex items-center gap-3">
-                <div className="h-9 w-9 rounded-xl flex items-center justify-center bg-[#171A19] shadow-sm">
-                  <CategoryIcon category={tx.category} />
+          {transactions.map((tx) => {
+            const Icon = getCategoryIcon(tx.category);
+            return (
+              <div
+                key={tx.id}
+                className="flex items-center justify-between px-3 py-3 rounded-[16px] bg-[#10382B]/50 hover:bg-[#10382B] transition-colors cursor-pointer"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="h-9 w-9 rounded-xl flex items-center justify-center bg-[#171A19] shadow-sm">
+                    <Icon size={16} strokeWidth={2} />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-sm font-medium text-[#FFFFFF]">
+                      {tx.counterpartyName || tx.description || getCategoryLabel(tx.category)}
+                    </span>
+                    <span className="text-xs text-[#8E9693]">{tx.reference}</span>
+                  </div>
                 </div>
-                <div className="flex flex-col">
-                  <span className="text-sm font-medium text-[#FFFFFF]">
-                    {tx.counterpartyName || tx.description || getCategoryLabel(tx.category)}
+                <div className="text-right">
+                  <span className={`text-sm font-bold ${tx.type === "CREDIT" ? "text-[#00D180]" : "text-[#EF4444]"}`}>
+                    {formatAmount(tx.amount, tx.type)}
                   </span>
-                  <span className="text-xs text-[#8E9693]">{tx.reference}</span>
+                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${getStatusColor(tx.status)}`}>
+                    {tx.status.charAt(0).toUpperCase() + tx.status.slice(1)}
+                  </span>
                 </div>
               </div>
-              <div className="text-right">
-                <span className={`text-sm font-bold ${tx.type === "CREDIT" ? "text-[#00D180]" : "text-[#EF4444]"}`}>
-                  {formatAmount(tx.amount, tx.type)}
-                </span>
-                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${getStatusColor(tx.status)}`}>
-                  {tx.status.charAt(0).toUpperCase() + tx.status.slice(1)}
-                </span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

@@ -9,7 +9,7 @@ export default function CardsPage() {
   const router = useRouter();
   const [cardType, setCardType] = useState<"verve" | "mastercard">("verve");
   const [loading, setLoading] = useState(true);
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<{ id: string; fullName?: string } | null>(null);
 
   useEffect(() => {
     const loadData = async () => {

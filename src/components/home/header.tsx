@@ -1,7 +1,6 @@
 "use client";
 
 import { Headset, QrCode, Bell } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 interface HeaderProps {
   firstName: string;

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Search, Filter, ArrowRight, Send, CreditCard, Wifi, Phone, Banknote, CheckCircle2, Copy, Share2 } from "lucide-react";
+import { Search, ArrowRight, Send, CreditCard, Wifi, Phone, Banknote } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface Transaction {
@@ -34,7 +34,7 @@ export default function TransactionsPage() {
         const res = await fetch("/api/auth/me");
         if (res.ok) {
           const data = await res.json();
-          const txs = (data.transactions || []).map((tx: any) => ({
+          const txs = (data.transactions || []).map((tx: Transaction) => ({
             id: tx.id,
             reference: tx.reference,
             type: tx.type,

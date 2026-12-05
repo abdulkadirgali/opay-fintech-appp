@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Building2, AlertCircle, CheckCircle, ArrowRight } from "lucide-react";
+import { CheckCircle, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface TransferBankProps {

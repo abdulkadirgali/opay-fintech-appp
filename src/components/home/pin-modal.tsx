@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { Lock, ArrowRight, X, AlertCircle } from "lucide-react";
+import { Lock, X, AlertCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface PinModalProps {
@@ -36,7 +36,7 @@ export function PinModal({
     setPin(pin.slice(0, -1));
   }, [pin]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
     if (pin.length !== 4) {
       setError("PIN must be 4 digits");
@@ -44,11 +44,11 @@ export function PinModal({
     }
     try {
       await onVerify(pin);
-    } catch (err: any) {
-      setError(err?.message || "Invalid PIN");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Invalid PIN");
       setPin("");
     }
-  };
+  }, [onVerify, pin]);
 
   const handleAutoFill = useCallback((val: string) => {
     const digits = val.replace(/\D/g, "").slice(0, 4);
@@ -57,7 +57,7 @@ export function PinModal({
     if (digits.length === 4) {
       handleSubmit({ preventDefault: () => {} } as React.FormEvent);
     }
-  }, []);
+  }, [handleSubmit]);
 
   if (!isOpen) return null;
 

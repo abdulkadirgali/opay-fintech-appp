@@ -1,12 +1,11 @@
 "use client";
 
-import { CheckCircle2, Copy, Share2, ArrowRight, Banknote, CreditCard, Phone, Wifi } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { CheckCircle2, Copy, ArrowRight, Banknote, CreditCard, Phone, Wifi } from "lucide-react";
 
 interface TransactionReceiptProps {
   isOpen: boolean;
   onClose: () => void;
-  transaction: {
+  transaction?: {
     reference: string;
     type: string;
     category: string;
@@ -60,6 +59,10 @@ export function TransactionReceipt({ isOpen, onClose, transaction }: Transaction
 
   const Icon = getCategoryIcon(transaction.category);
   const isCredit = transaction.type === "CREDIT";
+  const displayDate = new Date(transaction.createdAt).toLocaleString("en-NG", {
+    weekday: "short", year: "numeric", month: "short", day: "numeric",
+    hour: "2-digit", minute: "2-digit",
+  });
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center">
@@ -105,16 +108,7 @@ export function TransactionReceipt({ isOpen, onClose, transaction }: Transaction
             </div>
             <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F8F9FA]">
               <span className="text-sm text-slate-500">Date & Time</span>
-              <span className="text-sm font-medium text-slate">
-                {new Date(transaction?.createdAt || Date.now()).toLocaleString("en-NG", {
-                  weekday: "short",
-                  year: "numeric",
-                  month: "short",
-                  day: "numeric",
-                  hour: "2-digit",
-                  minute: "2-digit",
-                })}
-              </span>
+              <span className="text-sm font-medium text-[#FFFFFF]">{displayDate}</span>
             </div>
             {transaction?.counterpartyName && (
               <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F8F9FA]">

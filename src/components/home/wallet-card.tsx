@@ -2,16 +2,15 @@
 
 import { useState } from "react";
 import { ShieldCheck, Eye, EyeOff, ArrowRight, Plus, CheckCircle2 } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 interface WalletCardProps {
-  firstName: string;
-  accountNumber: string;
+  firstName?: string;
+  accountNumber?: string;
   balance: number;
   onAddMoney?: () => void;
 }
 
-export function WalletCard({ firstName, accountNumber, balance, onAddMoney }: WalletCardProps) {
+export function WalletCard({ balance, onAddMoney }: WalletCardProps) {
   const [hidden, setHidden] = useState(false);
 
   const displayBalance = hidden ? "****" : new Intl.NumberFormat("en-NG", {
