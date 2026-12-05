@@ -1,0 +1,179 @@
+"use client";
+
+import { useState, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
+import { verifyToken } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { Header } from "@/components/home/header";
+import { WalletCard } from "@/components/home/wallet-card";
+import { QuickTransfer } from "@/components/home/quick-transfer";
+import { ServicesGrid } from "@/components/home/services-grid";
+import { PromoBanner } from "@/components/home/promo-banner";
+import { RecentTransactions } from "@/components/home/recent-transactions";
+import { BottomNav } from "@/components/home/bottom-nav";
+import { PinModal } from "@/components/home/pin-modal";
+import { AddMoney } from "@/components/home/add-money";
+import { TransferOPay } from "@/components/home/transfer-opay";
+import { TransferBank } from "@/components/home/transfer-bank";
+import { AirtimeData } from "@/components/home/airtime-data";
+import { TransactionReceipt } from "@/components/home/transaction-receipt";
+
+export default function HomePage() {
+  const router = useRouter();
+  const [balance, setBalance] = useState(0);
+  const [accountNumber, setAccountNumber] = useState("");
+  const [firstName, setFirstName] = useState("");
+
+  // Modal state
+  const [openAction, setOpenAction] = useState<"add-money" | "transfer-opay" | "transfer-bank" | "airtime-data" | null>(null);
+  const [openPin, setOpenPin] = useState(false);
+  const [openReceipt, setOpenReceipt] = useState(false);
+  const [pinVerifying, setPinVerifying] = useState(false);
+  const [receiptTx, setReceiptTx] = useState<any>(null);
+
+  useEffect(() => {
+    const init = async () => {
+      try {
+        const res = await fetch("/api/auth/me");
+        if (!res.ok) {
+          router.push("/auth/login");
+          router.refresh();
+          return;
+        }
+        const data = await res.json();
+        setFirstName(data.user.fullName?.split(" ")[0] || "User");
+        setAccountNumber(data.user.accountNumber);
+        setBalance(Number(data.wallet?.balance || 0));
+      } catch {
+        router.push("/auth/login");
+      }
+    };
+    init();
+  }, [router]);
+
+  const handlePinVerify = useCallback(async (pin: string) => {
+    setPinVerifying(true);
+    const res = await fetch("/api/auth/verify-pin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pin }),
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.error || "Invalid PIN");
+    }
+    setPinVerifying(false);
+    setOpenPin(false);
+  }, []);
+
+  const handleAddMoneySuccess = (newBalance: number) => {
+    setBalance(newBalance);
+    setOpenReceipt(false);
+  };
+
+  const handleTransferOPaySuccess = (newBalance: number) => {
+    setBalance(newBalance);
+    setOpenReceipt(false);
+  };
+
+  const handleTransferBankSuccess = (newBalance: number) => {
+    setBalance(newBalance);
+    setOpenReceipt(false);
+  };
+
+  const handleAirtimeDataSuccess = (newBalance: number) => {
+    setBalance(newBalance);
+    setOpenReceipt(false);
+  };
+
+  return (
+    <div className="app-container">
+      <Header firstName={firstName} />
+
+      <WalletCard
+        firstName={firstName}
+        accountNumber={accountNumber}
+        balance={balance}
+        onAddMoney={() => setOpenAction("add-money")}
+      />
+
+      <QuickTransfer
+        onTransferOPay={() => setOpenAction("transfer-opay")}
+        onTransferBank={() => setOpenAction("transfer-bank")}
+      />
+
+      <ServicesGrid onAirtimeData={() => setOpenAction("airtime-data")} />
+
+      <PromoBanner />
+
+      <RecentTransactions transactions={[]} />
+
+      <BottomNav />
+
+      {/* Modals */}
+      {openAction === "add-money" && (
+        <AddMoney
+          accountNumber={accountNumber}
+          balance={balance}
+          onSuccess={(newBal) => {
+            setBalance(newBal);
+            setOpenAction(null);
+            setOpenReceipt(true);
+            setReceiptTx({
+              reference: "DEP-" + Date.now(),
+              type: "CREDIT",
+              category: "ADD_MONEY",
+              amount: 0,
+              status: "COMPLETED",
+              description: "Add Money",
+              createdAt: new Date(),
+            });
+          }}
+        />
+      )}
+
+      {openAction === "transfer-opay" && (
+        <TransferOPay
+          onSuccess={(newBal) => {
+            setBalance(newBal);
+            setOpenAction(null);
+            setOpenReceipt(true);
+          }}
+        />
+      )}
+
+      {openAction === "transfer-bank" && (
+        <TransferBank
+          onSuccess={(newBal) => {
+            setBalance(newBal);
+            setOpenAction(null);
+            setOpenReceipt(true);
+          }}
+        />
+      )}
+
+      {openAction === "airtime-data" && (
+        <AirtimeData
+          onSuccess={(newBal) => {
+            setBalance(newBal);
+            setOpenAction(null);
+            setOpenReceipt(true);
+          }}
+        />
+      )}
+
+      <PinModal
+        isOpen={openPin}
+        onClose={() => setOpenPin(false)}
+        onVerify={handlePinVerify}
+        isVerifying={pinVerifying}
+      />
+
+      <TransactionReceipt
+        isOpen={openReceipt}
+        onClose={() => setOpenReceipt(false)}
+        transaction={receiptTx}
+      />
+    </div>
+  );
+}

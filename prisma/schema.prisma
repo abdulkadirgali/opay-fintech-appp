@@ -1,0 +1,80 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id                String            @id @default(cuid())
+  phoneNumber       String            @unique
+  passwordHash      String
+  accountNumber     String            @unique
+  fullName          String?
+  avatarUrl         String?
+  isPhoneVerified   Boolean           @default(false)
+  transactionPinHash String?
+  pinSetAt          DateTime?
+  role              String            @default("USER") // USER | ADMIN
+  isFrozen          Boolean           @default(false)
+  kycTier           String            @default("Tier 1") // Tier 1 | Tier 2 | Tier 3
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  wallet            Wallet?
+  savings           Savings?
+  transactions      Transaction[]
+}
+
+model Wallet {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  balance   Decimal  @default(0.00)
+  currency  String   @default("NGN")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[] @relation("WalletTransactions")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Savings {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  balance      Decimal  @default(0.00)
+  interestRate Decimal  @default(15.0)
+  lastAccruedAt DateTime?
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Transaction {
+  id                String             @id @default(cuid())
+  reference         String             @unique
+  type              String   // DEBIT | CREDIT
+  category          String   // TRANSFER | BANK_TRANSFER | AIRTIME | DATA | ADD_MONEY | WITHDRAW | SAVINGS_DEPOSIT | SAVINGS_WITHDRAWAL | INTEREST
+  amount            Decimal
+  currency          String   @default("NGN")
+  status            String   @default("PENDING") // PENDING | COMPLETED | FAILED | REVERSED
+  description       String?
+  metadata          String?  @default("{}") // JSON string for SQLite compatibility
+
+  userId            String
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  walletId          String?
+  wallet            Wallet?            @relation("WalletTransactions", fields: [walletId], references: [id])
+
+  counterpartyPhone String?
+  counterpartyName  String?
+  counterpartyAccount String?
+
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@index([userId])
+  @@index([createdAt])
+  @@index([reference])
+  @@index([status])
+}

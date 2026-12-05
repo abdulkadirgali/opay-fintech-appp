@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- OPay signature emerald green rounded square background -->
+  <rect width="1024" height="1024" rx="220" fill="#00B875"/>
+
+  <!-- Bold white "O" ring with horizontal bar cutout on the left side -->
+  <circle cx="512" cy="512" r="370" fill="none" stroke="#FFFFFF"
+          stroke-width="110" stroke-linecap="round"
+          stroke-dasharray="2100 250" stroke-dashoffset="1100"/>
+
+  <!-- Inner hole to complete the ring look -->
+  <circle cx="512" cy="512" r="250" fill="#00B875"/>
+</svg>
