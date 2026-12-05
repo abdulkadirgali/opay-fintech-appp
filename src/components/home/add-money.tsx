@@ -59,29 +59,29 @@ export function AddMoney({ accountNumber, balance, onSuccess }: AddMoneyProps) {
   };
 
   return (
-    <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-5">
+    <div className="bg-[#171A19] rounded-[20px] shadow-sm border border-white/5 p-5">
       <div className="flex items-center justify-between mb-4">
-        <span className="text-sm font-bold text-slate">Add Money</span>
+        <span className="text-sm font-bold text-[#FFFFFF]">Add Money</span>
       </div>
 
       {/* Account Number Card */}
-      <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#F8F9FA] mb-5 border border-slate-100">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-opay-green-light text-opay-green">
+      <div className="flex items-center gap-3 px-4 py-3 rounded-[16px] bg-[#0B0D0C] mb-5 border border-[#333A38]">
+        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#00D180]/20 text-[#00D180]">
           <Banknote size={16} strokeWidth={2} />
         </div>
         <div className="flex-1">
-          <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold">OPay Account Number</p>
+          <p className="text-xs text-[#8E9693] uppercase tracking-wider font-semibold">OPay Account Number</p>
           <div className="flex items-center gap-2 mt-1">
-            <span className="text-sm font-mono font-bold text-slate">{accountNumber}</span>
+            <span className="text-sm font-mono font-bold text-[#FFFFFF]">{accountNumber}</span>
             <button
               onClick={handleCopy}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-opay-green hover:bg-opay-green/10 transition-colors"
+              className="p-1.5 rounded-lg text-[#8E9693] hover:text-[#00D180] hover:bg-[#00D180]/10 transition-colors"
               title="Copy"
             >
               <Copy size={16} />
             </button>
           </div>
-          <p className="text-[10px] text-slate-400 mt-1">OPay Digital Services Limited</p>
+          <p className="text-[10px] text-[#8E9693] mt-1">OPay Digital Services Limited</p>
         </div>
       </div>
 

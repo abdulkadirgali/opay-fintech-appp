@@ -88,9 +88,9 @@ export function AirtimeData({ onSuccess }: AirtimeDataProps) {
   };
 
   return (
-    <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-5">
+    <div className="bg-[#171A19] rounded-[20px] shadow-sm border border-white/5 p-5">
       <div className="flex items-center justify-between mb-4">
-        <span className="text-sm font-bold text-slate">Airtime & Data</span>
+        <span className="text-sm font-bold text-[#FFFFFF]">Airtime & Data</span>
         <div className="flex gap-1">
           {["airtime", "data"].map((m) => (
             <button

@@ -108,6 +108,33 @@ export default function HomePage() {
 
       <RecentTransactions transactions={[]} />
 
+      <div className="w-full px-4 mb-24">
+        <div className="bg-[#171A19] rounded-[20px] shadow-sm border border-white/5 p-5">
+          <div className="flex items-center justify-between mb-4">
+            <span className="text-sm font-bold text-[#FFFFFF]">Complete Tasks, Earn Cash!</span>
+            <span className="text-[#00D180]">🎁</span>
+          </div>
+          <div className="bg-[#202423] rounded-[16px] p-4 mb-4">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-full bg-[#0B0D0C] flex items-center justify-center text-[#8E9693]">
+                👤
+              </div>
+              <div className="flex-1">
+                <p className="text-sm font-medium text-[#FFFFFF]">Targets</p>
+                <p className="text-xs text-[#8E9693]">Create Target and deposit to get a ₦100 cash reward.</p>
+              </div>
+              <button className="px-3 py-1.5 rounded-full text-xs font-bold text-[#FFFFFF] bg-[#00D180] hover:bg-[#00B875]">
+                Go
+              </button>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 px-4 py-3 rounded-[16px] bg-[#10382B] border border-[#00D180]/30">
+            <span className="text-xs font-bold text-[#FFFFFF]">₦99 Airtime Voucher Unlocked!</span>
+            <span className="text-[10px] text-[#8E9693]">Use it and unlock more amazing rewards!</span>
+          </div>
+        </div>
+      </div>
+
       <BottomNav />
 
       {/* Modals */}

@@ -63,16 +63,16 @@ export function PinModal({
 
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center pb-4">
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
-      <div className="w-full max-w-[480px] bg-white rounded-t-3xl shadow-2xl mb-4 animate-in slide-in-from-bottom duration-300">
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+      <div className="w-full max-w-[480px] bg-[#171A19] rounded-t-[24px] shadow-2xl mb-4 animate-in slide-in-from-bottom duration-300 border border-white/10">
         <div className="p-6">
           <div className="flex items-center justify-between mb-2">
-            <h2 className="text-lg font-bold text-slate">{title}</h2>
-            <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600">
+            <h2 className="text-lg font-bold text-[#FFFFFF]">{title}</h2>
+            <button onClick={onClose} className="p-2 text-[#8E9693] hover:text-[#FFFFFF]">
               <X size={20} />
             </button>
           </div>
-          <p className="text-sm text-slate-500 mb-6">{subtitle}</p>
+          <p className="text-sm text-[#8E9693] mb-6">{subtitle}</p>
 
           {error && (
             <div className="mb-4 flex items-center gap-2 rounded-lg bg-red-50 p-3 text-red-700 text-sm">

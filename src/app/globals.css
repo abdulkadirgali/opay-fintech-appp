@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #111827;
+  --background: #0B0D0C;
+  --foreground: #FFFFFF;
 }
 
 @theme inline {
@@ -10,23 +10,21 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  /* OPay signature palette */
-  --color-opay-green: #00B875;
-  --color-opay-green-dark: #00965F;
-  --color-opay-green-light: #E7F6EE;
-  --color-card-bg: #F8F9FA;
-  --color-slate: #1F2937;
+  /* OPay Dark Mode palette */
+  --color-opay-mint: #00D180;
+  --color-opay-mint-dark: #00B875;
+  --color-opay-mint-light: rgba(0, 209, 128, 0.15);
+  --color-card-bg: #171A19;
+  --color-card-bg-deep: #202423;
+  --color-surface: #121413;
+  --color-slate: #FFFFFF;
+  --color-muted: #8E9693;
   --color-danger: #EF4444;
-  --color-success: #10B981;
-  --radius-card: 16px;
+  --color-success: #00D180;
+  --color-emerald-dark: #134E3A;
+  --color-emerald-light: rgba(0, 209, 128, 0.2);
+  --radius-card: 20px;
   --radius-pill: 9999px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 html {
@@ -68,4 +66,9 @@ body {
   opacity: 1;
   transform: translateY(0);
   transition: opacity 200ms ease, transform 200ms ease;
+}
+
+/* Dark input focus */
+input::placeholder {
+  color: #4A5250;
 }

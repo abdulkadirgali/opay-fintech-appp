@@ -104,9 +104,9 @@ export function TransferBank({ onSuccess }: TransferBankProps) {
   };
 
   return (
-    <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-5">
+    <div className="bg-[#171A19] rounded-[20px] shadow-sm border border-white/5 p-5">
       <div className="flex items-center justify-between mb-4">
-        <span className="text-sm font-bold text-slate">To Bank</span>
+        <span className="text-sm font-bold text-[#FFFFFF]">To Bank</span>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
